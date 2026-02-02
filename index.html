@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医師採用情報 | 明石仁十病院（医療法人公仁会）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom Medical SVG Icons (Free for commercial use) -->
+    <style>
+        :root {
+            --primary-color: #8ec63e;
+            --primary-dark: #1a5225;
+            --primary-medium: #4e8d4e;
+            --primary-light: #e8f5e0;
+            --primary-pale: #f0f8e8;
+            --accent-color: #c5db93;
+            --text-color: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --gray-light: #f7faf4;
+            --border-color: #d4e8cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--white);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 0.8rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--text-light);
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 9rem 1.5rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            background-size: 100px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-icons {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+        }
+
+        .hero-icon-circle {
+            position: absolute;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-icon-circle.large {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .hero-icon-circle.large i {
+            width: 70px;
+            height: 70px;
+            color: white;
+        }
+
+        .hero-icon-circle.medium {
+            width: 90px;
+            height: 90px;
+            animation-delay: 0.5s;
+        }
+
+        .hero-icon-circle.medium i {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .hero-icon-circle.small {
+            width: 60px;
+            height: 60px;
+            animation-delay: 1s;
+        }
+
+        .hero-icon-circle.small i {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-icon-circle.large {
+            animation: floatCenter 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCenter {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-50%, calc(-50% - 10px)); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Section Common */
+        section {
+            padding: 5rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.9rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            margin-top: 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--gray-light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon i {
+            width: 40px;
+            height: 40px;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Work Schedule Section */
+        .schedule {
+            background: var(--white);
+        }
+
+        .schedule-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .schedule-visual {
+            background: var(--primary-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid var(--primary-color);
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .day {
+            padding: 1rem 0.5rem;
+            border-radius: 10px;
+            background: var(--white);
+            transition: transform 0.2s;
+        }
+
+        .day:hover {
+            transform: scale(1.05);
+        }
+
+        .day.work {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .day.half {
+            background: linear-gradient(180deg, var(--primary-color) 50%, var(--white) 50%);
+            color: var(--primary-dark);
+        }
+
+        .day.half .day-label {
+            color: var(--white);
+        }
+
+        .day.off {
+            background: #f0f0f0;
+            color: var(--text-light);
+        }
+
+        .day-label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .day-status {
+            font-size: 0.75rem;
+        }
+
+        .schedule-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .schedule-info h3 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .schedule-info p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .schedule-benefits {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .schedule-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .schedule-benefits li svg {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: var(--primary-color);
+        }
+
+        /* Daily Flow Section */
+        .daily-flow {
+            background: var(--gray-light);
+        }
+
+        .daily-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .daily-image {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 1rem;
+        }
+
+        .daily-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 280px;
+        }
+
+        .daily-icon-box {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .daily-icon-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(142, 198, 62, 0.2);
+        }
+
+        .daily-icon-box i {
+            width: 40px;
+            height: 40px;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .daily-icon-box span {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 1rem;
+        }
+
+        .daily-end-badge {
+            background: var(--primary-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .daily-end-badge i {
+            width: 32px;
+            height: 32px;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .daily-end-badge span {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            max-width: 600px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .timeline-time {
+            flex-shrink: 0;
+            width: 70px;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 0.95rem;
+            background: var(--primary-color);
+            padding: 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            flex-grow: 1;
+            background: var(--white);
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Coverage Section */
+        .coverage {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2d6b2d 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coverage::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .coverage .section-title h2 {
+            color: var(--white);
+        }
+
+        .coverage .section-title h2::after {
+            background: var(--primary-color);
+        }
+
+        .coverage .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .coverage-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .coverage-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .coverage-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coverage-icon i {
+            width: 36px;
+            height: 36px;
+            color: var(--white);
+        }
+
+        .coverage-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .coverage-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Requirements Section */
+        .requirements {
+            background: var(--white);
+        }
+
+        .req-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .req-table {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .req-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .req-row:last-child {
+            border-bottom: none;
+        }
+
+        .req-label {
+            background: var(--primary-light);
+            padding: 1rem 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .req-value {
+            padding: 1rem 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .req-value ul {
+            margin-left: 1.2rem;
+        }
+
+        .req-value li {
+            margin-bottom: 0.2rem;
+        }
+
+        .req-image {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .req-visual {
+            background: var(--primary-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+
+        .req-hospital-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .req-hospital-icon i {
+            width: 50px;
+            height: 50px;
+            color: var(--white);
+        }
+
+        .req-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .req-feature-item {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .req-feature-item i {
+            width: 24px;
+            height: 24px;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .req-feature-item span {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .req-appeal {
+            background: var(--primary-pale);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .req-appeal h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .req-appeal p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Director Message Section */
+        .director-message {
+            background: var(--white);
+        }
+
+        .director-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .director-photo {
+            text-align: center;
+        }
+
+        .director-photo img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            margin-bottom: 1rem;
+        }
+
+        .director-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .director-title {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .director-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .director-content p {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            line-height: 2;
+            font-size: 0.95rem;
+        }
+
+        .director-content .highlight-box {
+            background: var(--primary-pale);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 1.5rem;
+        }
+
+        .director-content .highlight-box p {
+            margin-bottom: 0;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .director-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .director-photo {
+                order: -1;
+            }
+
+            .director-photo img {
+                max-width: 200px;
+            }
+
+            .director-content {
+                text-align: left;
+            }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 1.5rem;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="5" height="5" fill="rgba(255,255,255,0.05)" rx="1"/><rect x="70" y="30" width="8" height="8" fill="rgba(255,255,255,0.03)" rx="1"/><rect x="30" y="70" width="6" height="6" fill="rgba(255,255,255,0.04)" rx="1"/></svg>') repeat;
+            background-size: 120px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 2px solid var(--white);
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .footer-brand img {
+            height: 60px;
+            width: auto;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .footer-brand-text h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-brand-text p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .footer-info h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-info p {
+            opacity: 0.85;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-info a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .coverage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .feature-grid,
+            .coverage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-container,
+            .daily-container,
+            .req-container {
+                grid-template-columns: 1fr;
+            }
+
+            .daily-image {
+                display: block;
+            }
+
+            .daily-visual {
+                max-width: 100%;
+            }
+
+            .hero-icons {
+                display: none;
+            }
+
+            .week-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .timeline-time {
+                width: auto;
+                display: inline-block;
+            }
+
+            .req-row {
+                grid-template-columns: 1fr;
+            }
+
+            .req-label {
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .req-image {
+                order: -1;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* ============================================ */
+        /* 洗練されたアニメーション - 医師向けの知的なデザイン */
+        /* ============================================ */
+
+        /* 基本のフェードインアップ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* 新しいアニメーションクラス */
+        .feature-card,
+        .coverage-card,
+        .req-row,
+        .daily-icon-box,
+        .schedule-benefits li {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-fade-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* スライドイン（タイムライン用） */
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-slide-in,
+        .timeline-active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 右からスライド */
+        .daily-icon-box {
+            transform: translateX(-20px);
+        }
+
+        .animate-slide-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* フェードインのみ */
+        .animate-fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* セクションタイトルのアニメーション */
+        .section-title {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-title.animate-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title.animate-title h2::after {
+            animation: expandLine 0.6s ease-out 0.3s forwards;
+            transform-origin: center;
+            transform: scaleX(0);
+        }
+
+        @keyframes expandLine {
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* ヘッダーのスクロール時スタイル */
+        header {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.header-scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        header.header-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* ナビゲーションのアクティブ状態 */
+        nav a.nav-active {
+            color: var(--primary-color);
+        }
+
+        nav a.nav-active::after {
+            width: 100%;
+        }
+
+        /* カードの3D効果用 */
+        .feature-card,
+        .coverage-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s ease,
+                        opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* 勤務カレンダーのアニメーション */
+        .day {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .day.day-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .day:hover {
+            transform: scale(1.08) !important;
+            box-shadow: 0 4px 15px rgba(142, 198, 62, 0.3);
+        }
+
+        /* タイムラインのプログレスライン */
+        .timeline-item .timeline-content {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-item.timeline-active .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--primary-color);
+            animation: progressLine 0.4s ease-out forwards;
+            transform-origin: top;
+        }
+
+        @keyframes progressLine {
+            from {
+                transform: scaleY(0);
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        /* ヒーローセクションのイントロアニメーション */
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-content.hero-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-badge {
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: fadeSlideDown 0.6s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeSlideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-loaded .hero h1 {
+            animation: fadeSlideUp 0.7s ease-out 0.4s both;
+        }
+
+        .page-loaded .hero-subtitle {
+            animation: fadeSlideUp 0.7s ease-out 0.6s both;
+        }
+
+        .page-loaded .cta-button {
+            animation: fadeSlideUp 0.7s ease-out 0.8s both;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CTAボタンの脈動エフェクト */
+        .pulse-subtle {
+            animation: pulseSubtle 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(142, 198, 62, 0.3);
+            }
+        }
+
+        /* ヒーローアイコンの回転アニメーション強化 */
+        .hero-icon-circle {
+            transition: all 0.3s ease;
+        }
+
+        .hero-icon-circle:hover {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.1);
+        }
+
+        .hero-icon-circle.large:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* 募集要項テーブルの行アニメーション */
+        .req-row {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .req-row.animate-fade-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Daily End Badgeの特別アニメーション */
+        .daily-end-badge {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .daily-end-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* カバレッジカードのグロー効果 */
+        .coverage-card {
+            position: relative;
+        }
+
+        .coverage-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            border-radius: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .coverage-card:hover::before {
+            opacity: 1;
+        }
+
+        /* スムーズなページ遷移 */
+        body {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        body.page-loaded {
+            opacity: 1;
+        }
+
+        /* 数値カウンターのスタイル */
+        [data-count-to] {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .counter-number {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0 0.2rem;
+        }
+
+        /* フォーカス時のアクセシビリティ向上 */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+        /* reduced motion対応 */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .feature-card,
+            .coverage-card,
+            .timeline-item,
+            .daily-icon-box,
+            .section-title,
+            .req-row,
+            .day,
+            .hero-content {
+                opacity: 1;
+                transform: none;
+            }
+
+            body {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="明石仁十病院 (1).png" alt="明石仁十病院ロゴ">
+                <div class="logo-text">
+                    明石仁十病院
+                    <span>医療法人公仁会</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">働き方の特徴</a></li>
+                    <li><a href="#schedule">勤務体制</a></li>
+                    <li><a href="#daily">1日の流れ</a></li>
+                    <li><a href="#message">理事長メッセージ</a></li>
+                    <li><a href="#requirements">募集要項</a></li>
+                    <li><a href="#contact">お問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">兵庫県明石市 / 149床ケアミックス病院</div>
+                <h1>メリハリのある勤務と<br>チーム医療で実現する<br>持続可能な地域医療</h1>
+                <p class="hero-subtitle">週5日勤務の働きやすい環境で、<br>地域に根ざした医療を一緒に支えませんか</p>
+                <a href="#contact" class="cta-button">採用情報を見る</a>
+            </div>
+            <div class="hero-image">
+                <div class="hero-icons">
+                    <!-- 聴診器 - メインアイコン -->
+                    <div class="hero-icon-circle large">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.8 2.3A.3.3 0 1 0 5 2.9a.3.3 0 0 0-.2-.6Z"/><path d="M4 5v2a7 7 0 0 0 14 0V5"/><path d="M7 2v3"/><path d="M17 2v3"/><circle cx="18" cy="18" r="3"/><path d="M18 15v-2a2 2 0 0 0-2-2h-1"/>
+                        </svg>
+                    </div>
+                    <!-- 心電図 -->
+                    <div class="hero-icon-circle medium" style="top: 20%; left: 10%;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <!-- 医療チーム -->
+                    <div class="hero-icon-circle medium" style="top: 60%; right: 5%;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <!-- 心拍 -->
+                    <div class="hero-icon-circle small" style="top: 10%; right: 20%;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+                        </svg>
+                    </div>
+                    <!-- カルテ -->
+                    <div class="hero-icon-circle small" style="bottom: 15%; left: 15%;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>明石仁十病院で働く魅力</h2>
+                <p>ワークライフバランスを重視した、持続可能な働き方を実現</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- カレンダーチェック -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>週平均5日勤務</h3>
+                    <p>月〜土の週平均5日勤務。日祝は完全休診で、プライベートの時間もしっかり確保できます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- 医療チーム -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>チーム医療の実践</h3>
+                    <p>多職種が連携したチーム医療を実践。一人に負担が集中しない体制で、質の高い医療を提供しています。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- 病院建物 -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+                        </svg>
+                    </div>
+                    <h3>ケアミックス病院</h3>
+                    <p>149床のケアミックス病院として、急性期から回復期まで幅広い医療を経験できる環境です。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- 電話（オンコール） -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            <path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/>
+                        </svg>
+                    </div>
+                    <h3>安心のオンコール体制</h3>
+                    <p>夜間・休日はオンコール体制を整備。入院対応は夜勤帯スタッフがカバーし、呼び出し頻度を最小限に抑えています。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- 地図ピン -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>アクセス良好な立地</h3>
+                    <p>兵庫県明石市に位置し、駐車場100台完備。無料シャトルバスも運行しています。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <!-- クリップボードチェック -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>明確な業務範囲</h3>
+                    <p>外来診療を中心に、業務範囲が明確。17時20分には業務終了を目指せる働きやすい環境です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Schedule Section -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>基本の勤務リズム</h2>
+                <p>週平均5日勤務 / 日祝休み</p>
+            </div>
+            <div class="schedule-container">
+                <div class="schedule-visual">
+                    <div class="week-grid">
+                        <div class="day work">
+                            <span class="day-label">月</span>
+                            <span class="day-status">勤務</span>
+                        </div>
+                        <div class="day work">
+                            <span class="day-label">火</span>
+                            <span class="day-status">勤務</span>
+                        </div>
+                        <div class="day work">
+                            <span class="day-label">水</span>
+                            <span class="day-status">勤務</span>
+                        </div>
+                        <div class="day work">
+                            <span class="day-label">木</span>
+                            <span class="day-status">勤務</span>
+                        </div>
+                        <div class="day work">
+                            <span class="day-label">金</span>
+                            <span class="day-status">勤務</span>
+                        </div>
+                        <div class="day half">
+                            <span class="day-label">土</span>
+                            <span class="day-status">午前のみ</span>
+                        </div>
+                        <div class="day off">
+                            <span class="day-label">日</span>
+                            <span class="day-status">休診</span>
+                        </div>
+                    </div>
+                    <p class="schedule-note">土曜は午前のみ、日祝は完全休診でメリハリのある勤務</p>
+                </div>
+                <div class="schedule-info">
+                    <h3>ワークライフバランスを重視</h3>
+                    <p>当院では、医師が長く働き続けられる環境づくりを大切にしています。土曜は午前のみ、日祝は完全休診でメリハリのある働き方が可能です。</p>
+                    <ul class="schedule-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            年間休日<span class="counter-number" data-count-to="120" data-suffix="日以上">0</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            有給休暇取得推奨
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            残業時間月平均<span class="counter-number" data-count-to="10" data-suffix="時間以下">0</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            育児・介護との両立支援
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Flow Section -->
+    <section class="daily-flow" id="daily">
+        <div class="container">
+            <div class="section-title">
+                <h2>1日の流れと業務内容</h2>
+                <p>外来中心の明確な業務スケジュール</p>
+            </div>
+            <div class="daily-container">
+                <div class="daily-image">
+                    <div class="daily-visual">
+                        <div class="daily-icon-box">
+                            <!-- 聴診器（外来診療） -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.8 2.3A.3.3 0 1 0 5 2.9a.3.3 0 0 0-.2-.6Z"/><path d="M4 5v2a7 7 0 0 0 14 0V5"/><path d="M7 2v3"/><path d="M17 2v3"/><circle cx="18" cy="18" r="3"/><path d="M18 15v-2a2 2 0 0 0-2-2h-1"/>
+                            </svg>
+                            <span>外来診療</span>
+                        </div>
+                        <div class="daily-icon-box">
+                            <!-- ベッド（入院回診） -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>
+                            </svg>
+                            <span>入院回診</span>
+                        </div>
+                        <div class="daily-icon-box">
+                            <!-- 会話（カンファレンス） -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>カンファレンス</span>
+                        </div>
+                        <div class="daily-end-badge">
+                            <!-- 時計（業務終了） -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span>17:20 業務終了</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">8:50</div>
+                        <div class="timeline-content">
+                            <h4>朝会・申し送り</h4>
+                            <p>夜間の状況確認と1日のスケジュール共有</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">9:00</div>
+                        <div class="timeline-content">
+                            <h4>外来診療開始</h4>
+                            <p>午前の外来診療。地域のかかりつけ医として患者さんと向き合います</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">12:00</div>
+                        <div class="timeline-content">
+                            <h4>昼休憩</h4>
+                            <p>しっかり休憩を取り、午後の診療に備えます</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">13:30</div>
+                        <div class="timeline-content">
+                            <h4>午後の外来・回診</h4>
+                            <p>午後の外来診療や入院患者の回診。カンファレンスも実施</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">17:20</div>
+                        <div class="timeline-content">
+                            <h4>業務終了</h4>
+                            <p>定時での業務終了。残務は翌日に持ち越し可能な体制です</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage" id="coverage">
+        <div class="container">
+            <div class="section-title">
+                <h2>24時間・365日のカバー体制</h2>
+                <p>個人に負担をかけない、持続可能なチーム体制</p>
+            </div>
+            <div class="coverage-grid">
+                <div class="coverage-card">
+                    <div class="coverage-icon">
+                        <!-- 電話（オンコール） -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3>オンコール体制で安心</h3>
+                    <p>夜間・休日はオンコール体制を整備。緊急時にも対応できる体制を維持しながら、医師の負担を軽減しています。</p>
+                </div>
+                <div class="coverage-card">
+                    <div class="coverage-icon">
+                        <!-- 医療チーム（複数医師） -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="16" cy="11" r="3"/><path d="M21 21v-2a3 3 0 0 0-3-3h-1"/>
+                        </svg>
+                    </div>
+                    <h3>複数医師でのカバー</h3>
+                    <p>複数の医師でローテーションを組み、特定の医師に負担が集中しない体制を構築しています。</p>
+                </div>
+                <div class="coverage-card">
+                    <div class="coverage-icon">
+                        <!-- 月（夜勤） -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </div>
+                    <h3>入院対応は夜勤帯で</h3>
+                    <p>夜間の入院対応は夜勤帯のスタッフが対応。医師の呼び出し頻度を最小限に抑えています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="requirements" id="requirements">
+        <div class="container">
+            <div class="section-title">
+                <h2>募集要項</h2>
+                <p>詳細は面談時にご説明いたします</p>
+            </div>
+            <div class="req-container">
+                <div class="req-table">
+                    <div class="req-row">
+                        <div class="req-label">募集科目</div>
+                        <div class="req-value">
+                            <ul>
+                                <li>内科（一般・消化器・循環器等）</li>
+                                <li>外科</li>
+                                <li>その他（ご相談ください）</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">勤務形態</div>
+                        <div class="req-value">常勤（週平均5日）<br>※非常勤も相談可</div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">勤務時間</div>
+                        <div class="req-value">8:50〜17:20（休憩60分）<br>土曜：8:50〜12:30</div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">休日</div>
+                        <div class="req-value">日曜・祝日・年末年始<br>年間休日120日以上</div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">給与</div>
+                        <div class="req-value">年収1,500万円〜2,000万円<br>（経験・能力により優遇）</div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">待遇</div>
+                        <div class="req-value">
+                            <ul>
+                                <li>社会保険完備</li>
+                                <li>交通費支給</li>
+                                <li>学会参加費補助</li>
+                                <li>医師賠償責任保険加入</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="req-row">
+                        <div class="req-label">応募資格</div>
+                        <div class="req-value">医師免許をお持ちの方<br>※経験年数不問</div>
+                    </div>
+                </div>
+                <div class="req-image">
+                    <div class="req-visual">
+                        <div class="req-hospital-icon">
+                            <!-- 病院 -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 6v4"/><path d="M14 8h-4"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/><path d="M12 12v8"/>
+                            </svg>
+                        </div>
+                        <div class="req-features">
+                            <div class="req-feature-item">
+                                <!-- バッジチェック（社会保険） -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>
+                                </svg>
+                                <span>社会保険完備</span>
+                            </div>
+                            <div class="req-feature-item">
+                                <!-- 卒業帽（学会参加） -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+                                </svg>
+                                <span>学会参加費補助</span>
+                            </div>
+                            <div class="req-feature-item">
+                                <!-- 車（駐車場） -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+                                </svg>
+                                <span>駐車場100台完備</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="req-appeal">
+                        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:inline;vertical-align:middle;margin-right:8px;"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2" ry="2"/></svg>見学・面談随時受付中</h4>
+                        <p>まずはお気軽にお問い合わせください。オンライン面談も対応しております。病院の雰囲気を直接ご確認いただけます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Director Message Section -->
+    <section class="director-message" id="message">
+        <div class="container">
+            <div class="section-title">
+                <h2>理事長メッセージ</h2>
+                <p>地域医療を支える仲間を求めています</p>
+            </div>
+            <div class="director-container">
+                <div class="director-photo">
+                    <img src="https://prod-hf-public.s3.amazonaws.com/uploads/chief_message/img/2320/main_Z52210_20230728_-_4_.jpg" alt="理事長 小澤 一之">
+                    <p class="director-name">小澤 一之</p>
+                    <p class="director-title">理事長</p>
+                </div>
+                <div class="director-content">
+                    <h3>「ワンチーム」で患者さんを支える<br>医療と介護の垣根を越えた連携</h3>
+                    <p>当院は、亜急性期・慢性期医療をワンストップで提供するケアミックス病院です。かつて医療と介護の縦割り構造により、患者さんやご家族に不便をおかけすることがありました。その課題を解消するため、部門間の垣根を取り払い、電子カルテを全部門で共有することで、シームレスな連携体制を構築しています。</p>
+                    <p>脳神経、整形外科、呼吸器など複数診療科の医師が協働し、外来・入院・在宅診療を継続的に提供。高度急性期病院との信頼関係も大切にしながら、地域の患者さんを「ワンチーム」で支えています。</p>
+                    <p>また、感染症対策としてWHOの手指衛生プロトコルをいち早く導入するなど、安全で質の高い医療の提供にも力を入れています。</p>
+                    <div class="highlight-box">
+                        <p>地域医療に情熱を持ち、チームの一員として患者さんに寄り添える医師を求めています。ぜひ一度、当院の雰囲気を見に来てください。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>まずはお気軽にご相談ください</h2>
+            <p>病院見学・オンライン面談も随時受け付けております</p>
+            <div class="cta-buttons">
+                <a href="https://ninjyu-hp.or.jp/contact-business" class="btn-primary" target="_blank">お問い合わせ・応募</a>
+                <a href="tel:078-942-1921" class="btn-secondary">電話で相談する</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-brand">
+                    <img src="明石仁十病院 (1).png" alt="明石仁十病院ロゴ">
+                    <div class="footer-brand-text">
+                        <h3>明石仁十病院</h3>
+                        <p>医療法人公仁会</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-info">
+                <h4>病院所在地</h4>
+                <p>〒674-0074</p>
+                <p>兵庫県明石市魚住町清水1871-3</p>
+                <p>TEL: 078-942-1921</p>
+            </div>
+            <div class="footer-info">
+                <h4>採用に関するお問い合わせ</h4>
+                <p>採用担当：管理課</p>
+                <p>TEL: 078-942-1921</p>
+                <p>受付：平日 9:00〜17:00</p>
+                <p><a href="https://ninjyu-hp.or.jp/contact-business" target="_blank">お問い合わせフォームはこちら</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 医療法人公仁会 明石仁十病院 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // 洗練されたアニメーション - 医師向けの知的なデザイン
+        // ============================================
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // スクロール連動アニメーション（Intersection Observer）
+        // ============================================
+        const createScrollObserver = (selector, animationClass, options = {}) => {
+            const defaultOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -80px 0px'
+            };
+            const mergedOptions = { ...defaultOptions, ...options };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // 連続する要素に遅延を付与
+                        const delay = entry.target.dataset.delay || index * 100;
+                        setTimeout(() => {
+                            entry.target.classList.add(animationClass);
+                        }, delay);
+                    }
+                });
+            }, mergedOptions);
+
+            document.querySelectorAll(selector).forEach((el, index) => {
+                el.dataset.delay = index * 80;
+                observer.observe(el);
+            });
+        };
+
+        // 各セクションの要素にアニメーションを適用
+        createScrollObserver('.feature-card', 'animate-fade-up');
+        createScrollObserver('.timeline-item', 'animate-slide-in');
+        createScrollObserver('.coverage-card', 'animate-fade-up');
+        createScrollObserver('.req-row', 'animate-fade-in');
+        createScrollObserver('.daily-icon-box', 'animate-slide-right');
+        createScrollObserver('.schedule-benefits li', 'animate-fade-in');
+
+        // セクションタイトルのアニメーション
+        createScrollObserver('.section-title', 'animate-title', { threshold: 0.3 });
+
+        // ============================================
+        // 数値カウントアップアニメーション
+        // ============================================
+        const animateCounter = (element, start, end, duration, suffix = '') => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // イージング関数（easeOutExpo）
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const current = Math.floor(easeProgress * (end - start) + start);
+                element.textContent = current.toLocaleString() + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // 数値要素を検出してカウントアップ
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    entry.target.dataset.animated = 'true';
+                    const target = entry.target;
+                    const endValue = parseInt(target.dataset.countTo);
+                    const suffix = target.dataset.suffix || '';
+                    animateCounter(target, 0, endValue, 1500, suffix);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count-to]').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // ============================================
+        // ヘッダーのスクロール時の挙動
+        // ============================================
+        const header = document.querySelector('header');
+        let lastScrollY = 0;
+        let ticking = false;
+
+        const updateHeader = () => {
+            const scrollY = window.scrollY;
+
+            // スクロール量に応じてヘッダーのスタイルを変更
+            if (scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            // スクロール方向を検出（上にスクロールでヘッダー表示）
+            if (scrollY > lastScrollY && scrollY > 200) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+
+            lastScrollY = scrollY;
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        });
+
+        // ============================================
+        // パララックス効果（ヒーローセクション）
+        // ============================================
+        const heroSection = document.querySelector('.hero');
+        const heroIcons = document.querySelector('.hero-icons');
+
+        window.addEventListener('scroll', () => {
+            if (!heroIcons) return;
+            const scrollY = window.scrollY;
+            const heroHeight = heroSection.offsetHeight;
+
+            if (scrollY < heroHeight) {
+                const parallaxSpeed = 0.3;
+                heroIcons.style.transform = `translateY(${scrollY * parallaxSpeed}px)`;
+            }
+        });
+
+        // ============================================
+        // タイムラインのプログレス表示
+        // ============================================
+        const timelineSection = document.querySelector('.daily-flow');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // タイムラインアイテムを順番にアニメーション
+                    timelineItems.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.classList.add('timeline-active');
+                        }, index * 200);
+                    });
+                    timelineObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        if (timelineSection) {
+            timelineObserver.observe(timelineSection);
+        }
+
+        // ============================================
+        // カードのホバーエフェクト（マウス追従）
+        // ============================================
+        document.querySelectorAll('.feature-card, .coverage-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // 微妙な傾き効果
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // ============================================
+        // 勤務カレンダーのインタラクティブ効果
+        // ============================================
+        const dayElements = document.querySelectorAll('.day');
+        dayElements.forEach((day, index) => {
+            // 順番にフェードイン
+            const scheduleObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.dataset.animated) {
+                        entry.target.dataset.animated = 'true';
+                        setTimeout(() => {
+                            entry.target.classList.add('day-visible');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            scheduleObserver.observe(day);
+        });
+
+        // ============================================
+        // スムーズなナビゲーションハイライト
+        // ============================================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        const highlightNav = () => {
+            const scrollY = window.scrollY + 150;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('nav-active');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.add('nav-active');
+                        }
+                    });
+                }
+            });
+        };
+
+        window.addEventListener('scroll', highlightNav);
+
+        // ============================================
+        // ページ読み込み時のイントロアニメーション
+        // ============================================
+        window.addEventListener('load', () => {
+            document.body.classList.add('page-loaded');
+
+            // ヒーローセクションの要素を順番にアニメーション
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.classList.add('hero-animate');
+            }
+        });
+
+        // ============================================
+        // CTAボタンの脈動エフェクト
+        // ============================================
+        const ctaButtons = document.querySelectorAll('.cta-button, .btn-primary');
+        ctaButtons.forEach(btn => {
+            btn.classList.add('pulse-subtle');
+        });
+    </script>
+</body>
+</html>
